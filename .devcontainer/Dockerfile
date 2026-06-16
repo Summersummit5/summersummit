@@ -1,0 +1,1 @@
+FROM cbsgroupdocker/cbs-default:latest

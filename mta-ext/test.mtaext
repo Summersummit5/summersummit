@@ -1,0 +1,11 @@
+ID: summer-summit-test
+_schema-version: 3.3.0
+extends: summer-summit
+
+parameters:
+    schema: SUMMER_SUMMIT_TEST
+    ram: 1024M
+    diskQuota: 512M
+    maxOldSpaceSize: 720
+    instanceMinCount: 1
+    instanceMaxCount: 2

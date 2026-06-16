@@ -1,0 +1,33 @@
+{
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "always"
+  },
+  "editor.rulers": [80],
+  "editor.minimap.renderCharacters": false,
+  "workbench.startupEditor": "none",
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "[cds]": {
+    "editor.defaultFormatter": "SAPSE.vscode-cds"
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "yzhang.markdown-all-in-one"
+  },
+  "[javascript][typescript][json][typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "extensions.ignoreRecommendations": true,
+  "github.copilot.nextEditSuggestions.enabled": true,
+  "gitlens.hovers.currentLine.over": "line",
+  "i18n-ally.displayLanguage": "de",
+  "i18n-ally.enabledFrameworks": ["ui5"],
+  "i18n-ally.keystyle": "flat",
+  "i18n-ally.localesPaths": ["i18n", "webapp/i18n"],
+  "i18n-ally.sourceLanguage": "de",
+  "i18n-ally.regex.usageMatchAppend": ["\\bt\\(['\"`]({key})['\"`]\\)"],
+  "npm.scriptRunner": "node",
+  "git.openRepositoryInParentFolders": "always",
+  "cSpell.language": "en,de-DE"
+}

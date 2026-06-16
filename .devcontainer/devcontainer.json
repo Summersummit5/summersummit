@@ -1,0 +1,182 @@
+{
+  // Container configuration name - identifies this dev container setup
+  "name": "cbs - Summer Summit",
+
+  // Build configuration - specifies how to build the container
+  "build": {
+    // Path to the Dockerfile that defines the container image
+    "dockerfile": "Dockerfile"
+  },
+
+  // Name docker container
+  "runArgs": ["--name=cbs.summer-summit"],
+
+  // Post-create command to set up npm authentication and install dependencies
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+
+  // VS Code and tool-specific customizations
+  "customizations": {
+    // VS Code specific settings and extensions
+    "vscode": {
+      // Extensions automatically installed in the container
+      // These are isolated from your local VS Code installation
+      "extensions": [
+        // ====================
+        // General
+        // ====================
+        // GitHub Copilot
+        "GitHub.copilot-chat",
+        // JavaScript/TypeScript linting
+        "dbaeumer.vscode-eslint",
+        // Code formatting
+        "esbenp.prettier-vscode",
+        // Prettify TS errors
+        "YoavBls.pretty-ts-errors",
+        // CSV Editing
+        "janisdd.vscode-edit-csv",
+        // English spell checking
+        "streetsidesoftware.code-spell-checker",
+        // German spell checking
+        "streetsidesoftware.code-spell-checker-german",
+        // Enhanced git functionalities
+        "eamodio.gitlens",
+        // i18n tools and annotations
+        "lokalise.i18n-ally",
+        // Autocomplete path names
+        "christian-kohler.path-intellisense",
+        // XML language support
+        "redhat.vscode-xml",
+        // Markdown linting, editing and preview
+        "DavidAnson.vscode-markdownlint",
+        "yzhang.markdown-all-in-one",
+        "shd101wyy.markdown-preview-enhanced",
+
+        // easy switch between projects
+        "alefragnani.project-manager",
+        // resource monitor
+        "mutantdino.resourcemonitor",
+        // bookmark code places
+        "alefragnani.Bookmarks",
+        // structured view on ToDo. FixMe commandserrr
+        "Gruntfuggly.todo-tree",
+        // highlight columns in CSV, TSV
+        "mechatroner.rainbow-csv",
+        // useful for tempplate string
+        "meganrogge.template-string-converter",
+        // display errors inline
+        "usernamehw.errorlens",
+        //live share VS code
+        "MS-vsliveshare.vsliveshare",
+        // show package.json dependencies updates
+        "codeandstuff.package-json-upgrade",
+
+        // ====================
+        // CAP
+        // ====================
+        // SAP CDS language support
+        "SAPSE.vscode-cds",
+        // SQLite database viewer
+        "qwtel.sqlite-viewer",
+        // REST API testing
+        "humao.rest-client",
+
+        // ====================
+        // UI5 / Fiori
+        // ====================
+        // Auto Renaming e.g. XML tags
+        "formulahendry.auto-rename-tag",
+        // Multiple Fiori Tools
+        "SAPSE.sap-ux-fiori-tools-extension-pack",
+
+        // ====================
+        // Tasks
+        // ====================
+        // Better variables in tasks
+        "rioj7.command-variable"
+      ],
+
+      // VS Code settings applied inside the container
+      "settings": {
+        // ====================
+        // Editor
+        // ====================
+        "editor.formatOnSave": true,
+        "editor.formatOnPaste": true,
+        "editor.codeActionsOnSave": {
+          "source.fixAll.eslint": "always"
+        },
+        "editor.rulers": [80],
+        "editor.minimap.renderCharacters": false, // Small performance boost
+        "workbench.startupEditor": "none",
+
+        // Automatically update import paths when files are moved or renamed
+        "typescript.updateImportsOnFileMove.enabled": "always",
+        "javascript.updateImportsOnFileMove.enabled": "always",
+
+        // Default formatters for specific file types
+        "[cds]": {
+          "editor.defaultFormatter": "SAPSE.vscode-cds"
+        },
+        "[markdown]": {
+          "editor.defaultFormatter": "yzhang.markdown-all-in-one"
+        },
+        "[javascript][typescript][json][typescriptreact]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+
+        // ====================
+        // Extensions
+        // ====================
+        "extensions.ignoreRecommendations": true,
+        "github.copilot.nextEditSuggestions.enabled": true,
+        "gitlens.hovers.currentLine.over": "line",
+        "i18n-ally.displayLanguage": "de",
+        "i18n-ally.enabledFrameworks": ["ui5"],
+        "i18n-ally.keystyle": "flat",
+        "i18n-ally.localesPaths": ["i18n", "webapp/i18n"],
+        "i18n-ally.sourceLanguage": "de",
+        // Usage pattern for i18n keys in translation function t('key')
+        "i18n-ally.regex.usageMatchAppend": ["\\bt\\(['\"`]({key})['\"`]\\)"],
+
+        // ====================
+        // Scripts
+        // ====================
+        "npm.scriptRunner": "node",
+
+        // ====================
+        // Git
+        // ====================
+        "git.openRepositoryInParentFolders": "always",
+
+        // ====================
+        // Quality
+        // ====================
+        "cSpell.language": "en,de-DE"
+      },
+
+      // MCP server configurations
+      "mcp": {
+        "servers": {
+          "cds-mcp": {
+            "command": "npx",
+            "args": ["-y", "@cap-js/mcp-server"],
+            "env": {},
+            "type": "stdio"
+          },
+          "ui5-mcp": {
+            "command": "npx",
+            "args": ["-y", "@ui5/mcp-server"],
+            "env": {},
+            "type": "stdio"
+          },
+          "fiori-mcp": {
+            "command": "npx",
+            "args": ["-y", "@sap-ux/fiori-mcp-server@latest", "fiori-mcp"],
+            "env": {},
+            "type": "stdio"
+          }
+        }
+      }
+    }
+  }
+}

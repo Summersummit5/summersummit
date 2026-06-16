@@ -1,0 +1,11 @@
+ID: summer-summit-prod
+_schema-version: 3.3.0
+extends: summer-summit
+
+parameters:
+    schema: SUMMER_SUMMIT_PROD
+    ram: 1024M
+    diskQuota: 512M
+    maxOldSpaceSize: 720
+    instanceMinCount: 2
+    instanceMaxCount: 4
